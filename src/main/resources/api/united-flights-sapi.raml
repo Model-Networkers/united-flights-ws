@@ -1,0 +1,139 @@
+#%RAML 1.0
+title: United Flights SAPI
+version: v0
+description: |
+  This is an enemic API that does little more than simulate responses to
+  requests. The data is simulated locally in the implementation.
+  (Impementor, look in the /datastore folder)
+
+  The API accepts administrative requests to stop and start the service
+  to simulate outage in the Visualizer.
+
+types:
+  Flight: !include /dataTypes/UnitedFlightType.raml
+  Flights: !include /dataTypes/UnitedResponseType.raml
+  PostFlight: !include /dataTypes/UnitedFlightType.raml
+  SeedFlights: !include /datastore/unitedFlights.json
+
+traits:
+  manageable: !include /traits/manageableTrait.raml
+  interruptable: !include /traits/interruptibleTrait.raml
+
+/flights:
+  get:
+    displayName: Get Flights
+    description: Retrieve all the flights offered by this carrier
+    responses:
+      200:
+        body:
+          application/json:
+            type: Flights
+            examples:
+              output: !include examples/UnitedFlightsExample.json
+  post:
+    displayName: Create Flight
+    description: |
+      Add new flight record(s) to the data
+
+      Note: This version of the API expects an array of flights, not a singleton
+    body:
+      application/json:
+        type: PostFlight
+        example: !include /examples/UnitedFlightExample.json
+    responses:
+      201:
+        headers:
+          Location:
+            type: string
+            example:
+              https://my.server.com/flights/ELF199
+        body:
+          application/json:
+            properties:
+              responseCode: string
+              responseMessage: string
+            example:            
+              responseCode: Success
+              responseMessage: New Record created. See Location header for endpoint
+
+  /{DEST}:
+    uriParameters:      
+      DEST:
+        description: This URI param should contain an airport code from the list        
+        enum:
+          - CLE
+          - LAX
+          - SFO
+          - PDX
+          - PDF
+    get:
+      displayName: Get Flights by Destination
+      description: |
+        Retrieve the flight(s) that match the destination airport code 
+        presented in the URI param
+      responses:
+        200:
+          body:
+            application/json:
+              type: Flights
+        404:
+          body:
+            application/json:
+              properties:
+                responseCode: string
+                responseMessage: string
+              example:
+                responseCode: None Found
+                responseMessage: No matching flights found
+
+  /{ID}:
+    uriParameters:
+      ID:
+        type: string
+        pattern: ^[A-Za-z0-9]{6}
+        example: ER38J2
+    get:
+      description: Retrieve a specific flight identified by ID
+      displayName: Get Flight by ID
+      responses:
+        200:
+          body:
+            application/json:
+              type: Flight
+              example: !include /examples/UnitedFlightExample.json
+        404:
+          body:
+            application/json:
+              example:
+                result: Failed
+                reason: Flight record not found
+        500:
+          body:
+            application/json:
+              example:
+                result: Failed
+                reason: Unspecified Server Error
+    put:
+      displayName: Update a Flight Record
+      description: |
+        Update flight record(s) by submitting a replacement
+      body:
+        application/json:
+          type: PostFlight
+          example: !include /examples/UnitedFlightExample.json
+      responses:
+        200:
+          body:
+            application/json:
+              properties:
+                responseCode: string
+                responseMessage: string
+              example:
+                responseCode: Success!
+                responseMessage: Flight Record Successfully Updated
+
+/admin:
+  is: [manageable,interruptable]
+  description: admin endpoint allows for service management
+  put:
+      

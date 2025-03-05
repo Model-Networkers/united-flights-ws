@@ -1,0 +1,24 @@
+{
+  "flights": [
+    {
+      "code": "ER38sd",
+      "price": 400.00,
+      "origin": "MUA",
+      "destination": "SFO",
+      "departureDate": "2015/03/20",
+      "planeType": "Boeing 737",
+      "airlineName": "United",
+      "emptySeats": 0
+    },
+    {
+      "code": "ER45if",
+      "price": 345.99,
+      "origin": "MUA",
+      "destination": "LAX",
+      "departureDate": "2015/02/11",
+      "planeType": "Boeing 737",
+      "airlineName": "United",
+      "emptySeats": 52
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+%dw 2.0
+
+type auto_5c2d9bb6_4ed1_4643_a9d2_7cc3cf4ee312_Output_Payload = {|
+  flights: Array<{|    code: String,     price: Number,     origin: String,     destination: String,     departureDate: String,     planeType: String,     airlineName: String,     emptySeats: Number  |}>
+|}
+

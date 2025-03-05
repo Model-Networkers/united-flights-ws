@@ -1,0 +1,10 @@
+#%RAML 1.0 DataType
+description: |
+  This models the data returned by the United Flights Service created for
+  DEX401. 
+  
+type: object
+properties:
+  flights: 
+    type: array
+    items: !include UnitedFlightType.raml

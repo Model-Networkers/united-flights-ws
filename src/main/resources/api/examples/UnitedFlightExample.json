@@ -1,0 +1,10 @@
+{
+      "code": "ER38sd",
+      "price": 400.00,
+      "origin": "MUA",
+      "destination": "SFO",
+      "departureDate": "2015/03/20",
+      "planeType": "Boeing 737",
+      "airlineName": "United",
+      "emptySeats": 0
+}

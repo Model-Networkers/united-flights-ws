@@ -1,0 +1,7 @@
+%dw 2.0
+
+type auto_0215aee8_ae29_42a7_a6d3_db5c9bd35998_Output_Payload = {
+  flights: Array<{    code: String,     price: Number,     origin: String,     destination: String,     departureDate: String,     planeType: String,     airlineName: String,     emptySeats: Number,     _?: Any  }>, 
+  _?: Any
+} {"description": "This models the data returned by the United Flights Service created for\nDEX401. \n"}
+

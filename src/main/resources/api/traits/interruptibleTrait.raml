@@ -1,0 +1,20 @@
+#%RAML 1.0 Trait
+description: | 
+  This trait can be applied to any network service that is
+  subject to interruption. That means any network service of course,
+  but we can choose to apply this at our discretion
+
+responses:
+  503: 
+    description: |
+      The simulated database can be disabled by using the admin endpoint 
+      this is how we will respond when it is down
+    body:
+      application/json:
+        type:
+          properties:
+            statusCode: string
+            responseMessage: string
+        example:
+          statusCode: SystemError
+          responseMessage: The <<resourcePathName>> database cannot be reached. Please try again later

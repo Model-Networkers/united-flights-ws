@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="sampleDataToPayload" doc:id="5c2d9bb6-4ed1-4643-a9d2-7cc3cf4ee312" >
+		<set-payload value='#[output json&#10;---&#10;{&#10;  "flights": [&#10;    {&#10;      "code": "ER38sd",&#10;      "price": 400.00,&#10;      "origin": "MUA",&#10;      "destination": "SFO",&#10;      "departureDate": "2015/03/20",&#10;      "planeType": "Boeing 737",&#10;      "airlineName": "United",&#10;      "emptySeats": 0&#10;    },&#10;    {&#10;      "code": "ER45if",&#10;      "price": 345.99,&#10;      "origin": "MUA",&#10;      "destination": "LAX",&#10;      "departureDate": "2015/02/11",&#10;      "planeType": "Boeing 737",&#10;      "airlineName": "United",&#10;      "emptySeats": 52&#10;    },&#10;    {&#10;      "code": "ER45jd",&#10;      "price": 346.00,&#10;      "origin": "MUA",&#10;      "destination": "LAX",&#10;      "departureDate": "2015/04/11",&#10;      "planeType": "Boeing 777",&#10;      "airlineName": "United",&#10;      "emptySeats": 12&#10;    },&#10;    {&#10;      "code": "ER0945",&#10;      "price": 423.00,&#10;      "origin": "MUA",&#10;      "destination": "LAX",&#10;      "departureDate": "2015/06/11",&#10;      "planeType": "Boeing 707",&#10;      "airlineName": "United",&#10;      "emptySeats": 0&#10;    },&#10;    {&#10;      "code": "ER9fje",&#10;      "price": 845.00,&#10;      "origin": "MUA",&#10;      "destination": "CLE",&#10;      "departureDate": "2015/07/11",&#10;      "planeType": "Boeing 727",&#10;      "airlineName": "United",&#10;      "emptySeats": 32&#10;    },&#10;    {&#10;      "code": "ER3kfd",&#10;      "price": 245.00,&#10;      "origin": "MUA",&#10;      "destination": "CLE",&#10;      "departureDate": "2015/08/11",&#10;      "planeType": "Boeing 747",&#10;      "airlineName": "United",&#10;      "emptySeats": 13&#10;    },&#10;    {&#10;      "code": "ER39rk",&#10;      "price": 945.00,&#10;      "origin": "MUA",&#10;      "destination": "SFO",&#10;      "departureDate": "2015/09/11",&#10;      "planeType": "Boeing 757",&#10;      "airlineName": "United",&#10;      "emptySeats": 54&#10;    },&#10;    {&#10;      "code": "ER39rj",&#10;      "price": 954.00,&#10;      "origin": "MUA",&#10;      "destination": "SFO",&#10;      "departureDate": "2015/02/12",&#10;      "planeType": "Boeing 777",&#10;      "airlineName": "United",&#10;      "emptySeats": 23&#10;    },&#10;    {&#10;      "code": "ER95jf",&#10;      "price": 234.00,&#10;      "origin": "MUA",&#10;      "destination": "PDF",&#10;      "departureDate": "2015/02/12",&#10;      "planeType": "Boeing 787",&#10;      "airlineName": "United",&#10;      "emptySeats": 23&#10;    },&#10;    {&#10;      "code": "ER49fd",&#10;      "price": 853.00,&#10;      "origin": "MUA",&#10;      "destination": "PDX",&#10;      "departureDate": "2015/02/13",&#10;      "planeType": "Boeing 777",&#10;      "airlineName": "United",&#10;      "emptySeats": 0&#10;    },&#10;    {&#10;      "code": "ER95jf",&#10;      "price": 483.00,&#10;      "origin": "MUA",&#10;      "destination": "PDX",&#10;      "departureDate": "2015/02/20",&#10;      "planeType": "Boeing 777",&#10;      "airlineName": "United",&#10;      "emptySeats": 95&#10;    },&#10;    {&#10;      "code": "ER04kf",&#10;      "price": 532.00,&#10;      "origin": "MUA",&#10;      "destination": "PDX",&#10;      "departureDate": "2015/02/12",&#10;      "planeType": "Boeing 777",&#10;      "airlineName": "United",&#10;      "emptySeats": 30&#10;    }&#10;  ]&#10;}]' doc:name="Set Payload" doc:id="c7a62fb1-6983-4a91-80ad-ab5321c0b311" doc:description="this processor simply embeds the sample data internally&#10;This is preferred over parking it in its own spot and calling readUrl()&#10;This is where we will work when we allow the APIs to accept create and update requests" />
+	</sub-flow>
+	<flow name="postFlights" doc:id="a8ad2db1-5855-4028-92ff-948d0638e516" >
+		<ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  responseCode: "Success",
+  responseMessage: "New Record created. See Location header for endpoint"
+} as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+		<set-variable value='#[{&#10;	LOCATION: "https://my.company.com/api/flights/EJ9899"&#10;}]' doc:name="outboundHeaders" doc:id="2d284aa9-ca8d-4b62-943d-b21a393fdb9d" variableName="outboundHeaders"/>
+	</flow>
+	<flow name="getFlightsByDEST" doc:id="0215aee8-ae29-42a7-a6d3-db5c9bd35998" >
+		<flow-ref doc:name="sample Data To Payload" doc:id="83a575e6-e0e0-4648-9632-58317db504ec" name="sampleDataToPayload" />
+		<set-payload value='#[flights: payload.flights filter $.destination == (vars.DEST default "SFO")]' doc:name="filter for destination" doc:id="1c466454-3e8f-4ef9-83dd-ecae55ca6eb4" />
+	</flow>
+	<flow name="getFlights" doc:id="0b5d317f-3ad0-4470-96d9-25cb49218a89" >
+		<flow-ref doc:name="sample data to payload" doc:id="9c4a818b-ec62-4b7e-8243-d91ffa64f808" name="sampleDataToPayload"/>
+	</flow>
+</mule>

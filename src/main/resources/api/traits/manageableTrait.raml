@@ -1,0 +1,32 @@
+#%RAML 1.0 Trait
+  description: |
+    This operation offers operations not normally used by consumers of the service.
+
+    In particular, it allows its associated resource to be disabled for purposes
+    of exploring network impact via the visualizer
+
+    The query parameter supports the following operations:
+      - show - return the current status of the service
+      - up - start the service
+      - down - disable the service
+      - toggle (maybe) - change the state of the service
+
+  queryParameters:
+    operation:
+      required: true
+      enum:
+        - show
+        - up
+        - down
+        - toggle #maybe
+  responses:
+    200:
+      body:
+        application/json:
+          type: 
+            properties:
+              responseCode: string
+              responseMessage: string
+            example:
+              responseCode: Success
+              responseMessage: Operation completed successfully. Current Status [up|down|unknown]
