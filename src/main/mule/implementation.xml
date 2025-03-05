@@ -15,7 +15,7 @@ output application/json
 ---
 {
   responseCode: "Success",
-  responseMessage: "New Record created. See Location header for endpoint"
+  responseMessage: "New Record created. See Location header for endpoint (simulated)"
 } as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
             </ee:message>
         </ee:transform>
